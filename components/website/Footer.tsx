@@ -5,7 +5,12 @@ const PRODUCT_LINKS = [
   { label: "Society Management",   href: "/for-societies" },
   { label: "Rent Collection",      href: "/for-landlords" },
   { label: "Tenant Management",    href: "/for-tenants" },
-  { label: "Agreement Generator",  href: "/features" },
+  { label: "Agreement Generator",  href: "/rental-agreement-generator" },
+  { label: "WhatsApp Rent Collection", href: "/whatsapp-rent-collection" },
+  { label: "Visitor Management",   href: "/visitor-management" },
+  { label: "For RWA Committees",   href: "/for-rwa-committees" },
+  { label: "For NRI Owners",       href: "/nri-property-management" },
+  { label: "MyRentSaathi vs MyGate", href: "/vs-mygate" },
   { label: "Pricing",              href: "/pricing" },
 ];
 
@@ -31,8 +36,8 @@ const SEO_KEYWORDS = [
   { label: "Rent Collection App India",      href: "/for-landlords" },
   { label: "Housing Society Software",       href: "/for-societies" },
   { label: "Landlord Software India",        href: "/for-landlords" },
-  { label: "NRI Property Management",        href: "/for-landlords" },
-  { label: "Online Rent Collection India",   href: "/for-landlords" },
+  { label: "NRI Property Management",        href: "/nri-property-management" },
+  { label: "Online Rent Collection India",   href: "/whatsapp-rent-collection" },
 ];
 
 export default async function Footer() {
@@ -131,7 +136,7 @@ export default async function Footer() {
               </Link>
             ))}
             <Link
-              href="/rent-management-software/delhi"
+              href="/rent-management-software"
               className="block text-[12px] mt-1 text-brand-400 hover:text-brand-300 transition-colors"
             >
               All cities →

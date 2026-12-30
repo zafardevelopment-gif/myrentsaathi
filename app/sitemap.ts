@@ -43,6 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     u("/rental-agreement-generator",   { lastModified: now, changeFrequency: "monthly", priority: 0.9 }),
     u("/visitor-management",           { lastModified: now, changeFrequency: "monthly", priority: 0.8 }),
     u("/nri-property-management",      { lastModified: now, changeFrequency: "monthly", priority: 0.85 }),
+    u("/rent-management-software",     { lastModified: now, changeFrequency: "monthly", priority: 0.85 }),
     u("/vs-mygate",                    { lastModified: now, changeFrequency: "monthly", priority: 0.8 }),
   ];
 

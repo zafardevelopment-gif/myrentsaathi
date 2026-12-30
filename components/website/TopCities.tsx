@@ -35,7 +35,9 @@ export default async function TopCities() {
         </div>
 
         <div className="text-center mt-6 text-[12px] text-ink-muted">
-          {cities.length}+ cities · More being added
+          <Link href="/rent-management-software" className="text-brand-500 font-semibold hover:underline">
+            Rent agreement rules in {cities.length} cities, side by side
+          </Link>
         </div>
       </div>
     </section>

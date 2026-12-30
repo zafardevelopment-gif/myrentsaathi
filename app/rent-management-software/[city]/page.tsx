@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CityLandingPage from "@/components/website/CityLandingPage";
-import { getCityBySlug, getActiveCities, getAllCitySlugs, type City } from "@/lib/cities-data";
+import { getCityBySlug, getActiveCities, getAllCitySlugs } from "@/lib/cities-data";
+import { rentRules, CITY_NOTES } from "@/lib/rent-rules";
 
 const BASE_URL = "https://www.myrentsaathi.com";
 
@@ -21,9 +22,15 @@ export async function generateMetadata({
   const city = await getCityBySlug(slug);
   if (!city) return { title: "City Not Found" };
 
+  const rules = rentRules(city.state);
+  const title = `Rent Management Software in ${city.city_name}, with ${city.city_name === city.state ? "Local" : city.state} Rent Rules`;
+  const description = rules
+    ? `${rules.headline} What to settle in ${city.city_name} before you sign.`
+    : `Collect rent by UPI and WhatsApp, keep tenant records and run a housing society in ${city.city_name}, ${city.state}.`;
+
   return {
-    title: `Rent Management Software in ${city.city_name} | MyRentSaathi`,
-    description: `Manage rental properties in ${city.city_name}, ${city.state} with MyRentSaathi. Automate rent collection via UPI, manage tenants, run housing societies. Simple per-unit pricing — landlords ₹49/flat/month, societies ₹10/flat/month.`,
+    title,
+    description,
     keywords: [
       `rent management software ${city.city_name}`,
       `landlord software ${city.city_name}`,
@@ -37,15 +44,15 @@ export async function generateMetadata({
       canonical: `${BASE_URL}/rent-management-software/${slug}`,
     },
     openGraph: {
-      title: `Rent Management Software in ${city.city_name} | MyRentSaathi`,
-      description: `Automate rent & maintenance for ${city.city_name} properties & societies. Landlords ₹49/flat/month, societies ₹10/flat/month.`,
+      title,
+      description,
       url: `${BASE_URL}/rent-management-software/${slug}`,
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: `Rent Management Software ${city.city_name} — MyRentSaathi`,
-      description: `Automate rent collection for ${city.city_name} properties. WhatsApp-native. Per-unit pricing — ₹49/flat/month.`,
+      title,
+      description,
     },
   };
 }
@@ -79,40 +86,6 @@ const CITY_NEIGHBORHOODS: Record<string, string[]> = {
   faridabad:     ["Sector 14", "Sector 21C", "NIT Faridabad", "Old Faridabad", "Neharpar"],
 };
 
-// ── City-specific FAQs ────────────────────────────────────────
-function getCityFaqs(city: City): { q: string; a: string }[] {
-  return [
-    {
-      q: `How can I collect rent online from tenants in ${city.city_name}?`,
-      a: `MyRentSaathi sends UPI payment links via WhatsApp to your ${city.city_name} tenants every month. Once paid, receipts are automatically issued and stored. Supports GPay, PhonePe, and all UPI apps.`,
-    },
-    {
-      q: `Is MyRentSaathi available for housing societies in ${city.city_name}?`,
-      a: `Yes. We support housing societies and apartment associations in ${city.city_name}, ${city.state}. Features include maintenance billing, expense management, polls, complaint tickets, and WhatsApp notices.`,
-    },
-    {
-      q: `Does MyRentSaathi generate rent agreements for ${city.city_name}?`,
-      a: `Yes. Our AI agreement generator creates ${city.state}-compliant rent agreements with city-specific clauses, stamp duty guidance, and registration guidance for ${city.city_name} properties.`,
-    },
-    {
-      q: `What is the pricing for ${city.city_name} landlords?`,
-      a: `MyRentSaathi uses simple per-unit pricing — ₹49 per flat per month for individual landlords and ₹10 per flat per month for societies — so you only pay for what you manage. A free trial is included with no credit card needed. See the pricing page for current plans.`,
-    },
-    {
-      q: `Can NRI landlords manage ${city.city_name} properties remotely?`,
-      a: `Yes. MyRentSaathi is built for remote management — WhatsApp-only operation, NRI tax reports, Power of Attorney support, and a multi-city dashboard for all your ${city.city_name} properties, on the same simple per-unit pricing.`,
-    },
-    {
-      q: `What is the stamp duty for a rent agreement in ${city.city_name}?`,
-      a: `For 11-month agreements in ${city.city_name}, stamp paper of ₹100–₹500 is typically used — no registration required. For agreements exceeding 11 months, stamp duty of 0.25%–2% of total rent applies depending on ${city.state} rules, and registration at the Sub-Registrar office is mandatory. MyRentSaathi's AI agreement generator includes city-specific stamp duty guidance.`,
-    },
-    {
-      q: `How does MyRentSaathi handle society maintenance collection in ${city.city_name}?`,
-      a: `Society admins in ${city.city_name} can auto-generate monthly maintenance bills, send them via WhatsApp to flat owners, collect UPI payments, and track defaulters — all from one dashboard. Expense splitting across flats is automatic. No manual calculations needed.`,
-    },
-  ];
-}
-
 // ── Page Component ────────────────────────────────────────────
 export default async function CityPage({
   params,
@@ -129,11 +102,16 @@ export default async function CityPage({
   const allCities = await getActiveCities();
   const otherCities = allCities
     .filter((c) => c.slug !== slug)
-    .slice(0, 12)
+    // Same state first: the same rent rules apply there.
+    .sort((a, b) => Number(b.state === city.state) - Number(a.state === city.state))
+    .slice(0, 8)
     .map((c) => ({ city_name: c.city_name, slug: c.slug }));
 
   const neighborhoods = CITY_NEIGHBORHOODS[slug] ?? [];
-  const faqs = getCityFaqs(city);
+  // Cities of one state share its rules. The first city of the state has them in full,
+  // the others show what a landlord needs first and lead there, so the pages do not repeat each other.
+  const first = allCities.find((c) => c.state === city.state);
+  const fullRules = first && first.slug !== slug ? { city: first.city_name, slug: first.slug } : null;
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -156,8 +134,10 @@ export default async function CityPage({
         state={city.state}
         slug={slug}
         neighborhoods={neighborhoods}
-        faqs={faqs}
+        fullRules={fullRules}
         otherCities={otherCities}
+        rules={rentRules(city.state)}
+        notes={CITY_NOTES[slug] ?? null}
       />
     </>
   );

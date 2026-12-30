@@ -147,7 +147,7 @@ Most residential rentals in India use one of two forms: a **leave and licence** 
 
 ## Is a rent agreement registration mandatory in India?
 
-It depends on the term. A rent agreement for **12 months or longer** generally must be registered under the Registration Act, 1908. This is why the vast majority of Indian residential agreements are written for **11 months** — an 11-month term avoids compulsory registration while remaining fully valid, and can be renewed. That said, registration gives you stronger legal standing in a dispute, so for higher-value or longer tenancies many landlords register regardless.
+It depends on the term. A rent agreement for **12 months or longer** generally must be registered under the Registration Act, 1908. This is why the vast majority of Indian residential agreements are written for **11 months** — an 11-month term avoids compulsory registration while remaining fully valid, and can be renewed. That said, registration gives you stronger legal standing in a dispute, so for higher-value or longer tenancies many landlords register regardless. The big exceptions are Maharashtra and Rajasthan, where even an 11-month agreement must be registered, and Tamil Nadu, where it must be recorded with the Rent Authority.
 
 Stamp duty is separate from registration and is always payable. Rates vary by state — for example, Maharashtra charges a small percentage on leave-and-licence agreements, while other states set their own slab. Always confirm the current rate for your city before finalising.
 
@@ -174,12 +174,12 @@ MyRentSaathi's rent-agreement generator produces India-specific agreements from 
 
 ## What is the difference between an 11-month and a longer agreement?
 
-An 11-month agreement avoids the compulsory-registration requirement that kicks in at 12 months, which keeps it cheaper and simpler while staying legally valid — this is why it is the default in India. A longer, registered agreement gives the tenant stronger tenancy rights and the landlord stronger enforceability, and is worth it for premium or long-term lets. Neither is "better" universally; it depends on the tenancy.
+An 11-month agreement avoids the compulsory-registration requirement that kicks in at 12 months, which keeps it cheaper and simpler while staying legally valid — this is why it is the default in most states (not in Maharashtra, Rajasthan and Tamil Nadu, which have their own rules for short agreements). A longer, registered agreement gives the tenant stronger tenancy rights and the landlord stronger enforceability, and is worth it for premium or long-term lets. Neither is "better" universally; it depends on the tenancy.
 
 ## Frequently asked questions
 
 **Is an unregistered rent agreement valid in India?**
-An 11-month unregistered agreement is valid and enforceable for most purposes. For 12 months or more, registration is generally mandatory.
+In most states, yes. In Maharashtra and Rajasthan an 11-month agreement must also be registered, and in Tamil Nadu it must be recorded with the Rent Authority. For 12 months or more, registration is generally mandatory.
 
 **Who pays the stamp duty and registration charges?**
 By custom this is usually the tenant, but it is negotiable and should be stated in the agreement itself.
@@ -255,7 +255,7 @@ Bina agreement ke koi bhi tenant mat do. Agreement mein yeh cheezein honi chahiy
 
 1. **Rent amount aur due date** (jaise: har mahine ki 5 tarikh)
 2. **Security deposit** (typically 2-3 months rent)
-3. **Agreement duration** — usually 11 months (12 months se kam = registration compulsory nahi)
+3. **Agreement duration** — usually 11 months (zyadatar states mein 12 months se kam par registration zaroori nahi, lekin Maharashtra aur Rajasthan mein zaroori hai)
 4. **Maintenance charges** — kaun bharta hai?
 5. **Notice period** — 1-2 months standard hai
 6. **Lock-in period** — minimum stay duration

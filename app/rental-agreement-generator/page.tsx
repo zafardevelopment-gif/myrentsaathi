@@ -3,6 +3,7 @@ import Link from "next/link";
 import HomePageClient from "@/components/website/HomePageClient";
 import Footer from "@/components/website/Footer";
 import CTA from "@/components/website/CTA";
+import { rentRules, RULES_CHECKED } from "@/lib/rent-rules";
 
 const BASE_URL = "https://www.myrentsaathi.com";
 
@@ -31,12 +32,12 @@ const faqJsonLd = {
     {
       "@type": "Question",
       name: "Is an online rental agreement legally valid in India?",
-      acceptedAnswer: { "@type": "Answer", text: "Yes — a rental agreement generated online is legally valid when printed on appropriate stamp paper and signed by both parties. For agreements exceeding 11 months, registration at the Sub-Registrar office is mandatory. MyRentSaathi's AI generator includes city-specific stamp duty guidance and registration support." },
+      acceptedAnswer: { "@type": "Answer", text: "Yes — a rental agreement generated online is legally valid when printed on appropriate stamp paper and signed by both parties. Agreements above one year must be registered. In Maharashtra, Rajasthan and Tamil Nadu shorter ones must be registered or recorded too. MyRentSaathi's AI generator includes city-specific stamp duty guidance and registration support." },
     },
     {
       "@type": "Question",
       name: "What is the stamp duty for a rent agreement in India?",
-      acceptedAnswer: { "@type": "Answer", text: "Stamp duty varies by state. For 11-month agreements: ₹100–₹500 (no registration needed). For 12+ months: 0.25%–2% of total rent depending on state. Maharashtra, Delhi, Karnataka, and Telangana have different slabs. Our generator provides city-specific guidance automatically." },
+      acceptedAnswer: { "@type": "Answer", text: "Each state sets its own. A home let for less than one year pays at most ₹500 in Karnataka, a fixed ₹500 in Madhya Pradesh and 0.25% of the total rent in Maharashtra. The city list on this page shows the rate and links to the full rules." },
     },
     {
       "@type": "Question",
@@ -46,7 +47,7 @@ const faqJsonLd = {
     {
       "@type": "Question",
       name: "What is the difference between 11-month and 12-month rent agreement?",
-      acceptedAnswer: { "@type": "Answer", text: "An 11-month agreement avoids mandatory registration (which is required for 12+ month agreements under the Registration Act, 1908). This saves registration costs. However, a registered agreement offers stronger legal protection. MyRentSaathi generates both formats with appropriate clauses." },
+      acceptedAnswer: { "@type": "Answer", text: "In most states an 11-month agreement does not have to be registered, because the Registration Act, 1908 asks for it only above one year. Maharashtra, Rajasthan and Tamil Nadu have their own rules for short agreements. However, a registered agreement offers stronger legal protection. MyRentSaathi generates both formats with appropriate clauses." },
     },
     {
       "@type": "Question",
@@ -76,22 +77,23 @@ const softwareJsonLd = {
   ],
 };
 
+// Stamp duty and registration come from lib/rent-rules.ts, the same text the city pages show.
 const CITIES = [
-  { name: "Delhi", slug: "delhi", stamp: "2% of annual rent", note: "Mandatory registration >11 months" },
-  { name: "Mumbai", slug: "mumbai", stamp: "0.25% (Leave & Licence)", note: "iGR Maharashtra online registration" },
-  { name: "Bangalore", slug: "bangalore", stamp: "0.5% of total rent", note: "Karnataka Kaveri portal" },
-  { name: "Hyderabad", slug: "hyderabad", stamp: "0.5% of total rent", note: "IGRS Telangana portal" },
-  { name: "Pune", slug: "pune", stamp: "0.25% (Leave & Licence)", note: "Same as Maharashtra" },
-  { name: "Chennai", slug: "chennai", stamp: "1% of rent + deposit", note: "TNREGINET online" },
-  { name: "Kolkata", slug: "kolkata", stamp: "1% of annual rent", note: "Registration mandatory >1 year" },
-  { name: "Ahmedabad", slug: "ahmedabad", stamp: "1.75% of total rent", note: "IGR Gujarat portal" },
-];
+  { name: "Delhi", slug: "delhi", state: "Delhi" },
+  { name: "Mumbai", slug: "mumbai", state: "Maharashtra" },
+  { name: "Bangalore", slug: "bangalore", state: "Karnataka" },
+  { name: "Hyderabad", slug: "hyderabad", state: "Telangana" },
+  { name: "Pune", slug: "pune", state: "Maharashtra" },
+  { name: "Chennai", slug: "chennai", state: "Tamil Nadu" },
+  { name: "Kolkata", slug: "kolkata", state: "West Bengal" },
+  { name: "Ahmedabad", slug: "ahmedabad", state: "Gujarat" },
+].map((c) => ({ ...c, stamp: rentRules(c.state)!.dutyLine, note: `Registration: ${rentRules(c.state)!.registerLine}` }));
 
 const FAQS = [
-  { q: "Is an online rental agreement legally valid in India?", a: "Yes — when printed on stamp paper and signed by both parties. For 12+ month agreements, Sub-Registrar registration is mandatory." },
-  { q: "What is the stamp duty for a rent agreement?", a: "Varies by state. For 11-month agreements: ₹100–₹500. For 12+ months: 0.25%–2% of total rent. Our generator shows city-specific guidance." },
+  { q: "Is an online rental agreement legally valid in India?", a: "Yes, when it is properly stamped and signed by both parties. Above one year it must be registered, and in Maharashtra, Rajasthan and Tamil Nadu shorter ones must be registered or recorded too." },
+  { q: "What is the stamp duty for a rent agreement?", a: "Each state sets its own. See the city list above, and open your city for the full rules." },
   { q: "How quickly can I generate a rental agreement?", a: "Free AI draft in under 2 minutes. Fill in the details, download the PDF instantly. Lawyer review within 24 hours." },
-  { q: "What is the difference between 11-month and 12-month agreement?", a: "11-month agreements avoid mandatory registration (required for 12+ months under Registration Act, 1908). Registered agreements offer stronger legal protection." },
+  { q: "What is the difference between 11-month and 12-month agreement?", a: "In most states an 11-month agreement need not be registered. In Maharashtra and Rajasthan it must be. A registered agreement gives stronger protection everywhere." },
   { q: "Can I get a lawyer to review my agreement?", a: "Yes — lawyer review at ₹499, within 24 hours by a licensed property lawyer. Full registration assistance at ₹999." },
   { q: "Which cities are supported?", a: "Delhi, Mumbai, Bangalore, Hyderabad, Pune, Chennai, Kolkata, Ahmedabad — with city-specific stamp duty and clauses. More cities being added." },
 ];
@@ -117,7 +119,7 @@ export default function RentalAgreementGeneratorPage() {
           Generate a Legal Rental Agreement Online in India — Free Draft in 2 Minutes
         </h1>
         <p className="text-[17px] text-white/70 mt-4 max-w-[640px] mx-auto leading-relaxed">
-          AI-powered rent agreement generator with city-specific clauses, stamp duty guidance, and optional lawyer review. Trusted by 500+ landlords across 8 Indian cities.
+          AI-powered rent agreement generator with city-specific clauses, stamp duty guidance, and optional lawyer review.
         </p>
         <div className="flex flex-wrap justify-center gap-3 mt-8">
           <Link href="/signup" className="px-8 py-3.5 rounded-xl bg-brand-500 text-white font-bold text-[15px] hover:bg-brand-600">
@@ -143,7 +145,7 @@ export default function RentalAgreementGeneratorPage() {
           {[
             { step: "1", icon: "📝", title: "Fill in the Details", desc: "Enter landlord name, tenant name, property address, rent amount, tenure, and security deposit. Takes 2 minutes." },
             { step: "2", icon: "🤖", title: "AI Generates the Draft", desc: "Our AI creates a legally structured agreement with city-specific clauses, stamp duty guidance, and both-party protections." },
-            { step: "3", icon: "✅", title: "Download & Sign", desc: "Download the PDF. Print on stamp paper of appropriate value. Sign both copies. Get registered if tenure >11 months." },
+            { step: "3", icon: "✅", title: "Download & Sign", desc: "Download the PDF. Print on stamp paper of appropriate value. Sign both copies. Register it if your state asks for it." },
           ].map((s) => (
             <div key={s.step} className="text-center p-6 bg-white rounded-[16px] border border-border-default">
               <div className="w-10 h-10 rounded-full bg-brand-500 text-white font-extrabold text-lg flex items-center justify-center mx-auto mb-3">{s.step}</div>
@@ -206,6 +208,9 @@ export default function RentalAgreementGeneratorPage() {
         <h2 className="font-serif text-[28px] font-extrabold text-ink text-center mb-8">
           Stamp Duty & Registration — City-Wise Guide
         </h2>
+        <p className="text-[13px] text-ink/60 text-center -mt-4 mb-6">
+          Checked on {RULES_CHECKED}. <Link href="/rent-management-software" className="text-brand-500 underline">All 25 cities</Link>
+        </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {CITIES.map((city) => (
             <div key={city.name} className="bg-white rounded-[14px] border border-border-default p-4 flex items-start gap-4">

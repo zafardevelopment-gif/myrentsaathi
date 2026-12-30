@@ -9,7 +9,7 @@ const BASE_URL = "https://www.myrentsaathi.com";
 export const metadata: Metadata = {
   title: "MyRentSaathi vs MyGate — Best MyGate Alternative for Rent & Society Management",
   description:
-    "Honest comparison: MyRentSaathi vs MyGate. See why 500+ landlords switched — WhatsApp-native rent collection, AI agreements, and transparent pricing vs MyGate's limited rent features.",
+    "Honest comparison: MyRentSaathi vs MyGate. WhatsApp-native rent collection, AI agreements, and transparent pricing vs MyGate's limited rent features.",
   keywords: [
     "mygate alternative", "best mygate alternative 2026", "mygate vs myrentsaathi",
     "society management software india", "mygate competitor", "rent collection mygate",
